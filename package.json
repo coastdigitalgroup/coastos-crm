@@ -1,0 +1,38 @@
+{
+  "name": "coastos-crm",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open source CRM with contacts, organizations, sales pipelines, forms, and tasks, built on the Spectre shell and design system.",
+  "author": "Coast Digital Group",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coastdigitalgroup/coastos-crm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coastdigitalgroup/coastos-crm/issues"
+  },
+  "homepage": "https://github.com/coastdigitalgroup/coastos-crm#readme",
+  "type": "module",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:docs": "node --experimental-strip-types scripts/check-docs.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:docs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.76.0"
+  }
+}

@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: 'en-US'
+early_access: false
+reviews:
+  profile: 'assertive'
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: '@coderabbitai summary'
+  auto_title_placeholder: '@coderabbitai'
+  review_status: true
+  commit_status: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  sequence_diagrams: true
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: true
+  auto_apply_labels: false
+  suggested_reviewers: false
+  poem: false
+  abort_on_close: true
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+  tools:
+    eslint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    github-checks:
+      enabled: true
+      timeout_ms: 90000
+    yamllint:
+      enabled: true
+    languagetool:
+      enabled: true
+      level: default
+    actionlint:
+      enabled: true
+  path_instructions:
+    - path: 'AGENTS.md'
+      instructions: 'Verify the operating model stays intact: Claude Code leads implementation with read-only git; OpenAI Codex owns documentation, releases, production stabilization, repo hygiene, and executes git; GitHub Copilot and xAI Grok assist and commit only their own work; Google Antigravity handles small automated maintenance. The sections required by the HQ REPO_STANDARD.md must remain.'
+    - path: '{CLAUDE,CODEX,COPILOT,ANTIGRAVITY,GROK}.md'
+      instructions: 'Verify the guide keeps every section required by the HQ REPO_STANDARD.md, names agents rather than model IDs, and never contradicts the git authority in AGENTS.md.'
+    - path: '{.editorconfig,.gitattributes,.claude/settings.json,.github/dependabot.yml,.github/ISSUE_TEMPLATE/**}'
+      instructions: 'These files are owned by the HQ REPO_STANDARD.md and must match the standard copy exactly. Flag any local edit; changes belong in the HQ standards/ folder.'
+    - path: 'src/**'
+      instructions: "Enforce strict TypeScript and the Core Rules in AGENTS.md. The core stays backend-agnostic. No provider SDK, provider type, or provider name in core code. Provider code belongs in an adapter. Optional functionality belongs in an extension. The core is limited to the modules in SPEC.md §3. Spectre Tokens is the only source of design values. No raw hex, px, or rem. Use <sp-> components and spectre-ui classes before local CSS. Routing, state, and bootstrap use the Spectre shell packages. No other router or state library. Contracts are public API. Changing the adapter contract, the extension contract, or the intake endpoint needs Bradley Potts's approval."
+    - path: 'package.json'
+      instructions: 'Review dependency additions carefully. Flag unpinned major versions, devDependencies promoted to dependencies, and any new packages that duplicate existing functionality. The "check" script must remain the full validation gate.'
+    - path: 'CHANGELOG.md'
+      instructions: 'Verify entries follow Keep a Changelog format with correct categorization (Added/Changed/Fixed/Removed) under [Unreleased].'
+chat:
+  auto_reply: true
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: auto
+  issues:
+    scope: auto
+  pull_requests:
+    scope: auto

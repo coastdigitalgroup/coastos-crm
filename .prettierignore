@@ -1,0 +1,7 @@
+# Owned by the HQ repo standard
+.claude/
+.github/ISSUE_TEMPLATE/
+.github/dependabot.yml
+
+package-lock.json
+dist/
